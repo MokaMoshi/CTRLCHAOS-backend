@@ -1,7 +1,9 @@
 package com.ctrlchaos.backend.dto;
 
+import java.util.Map;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
@@ -41,4 +43,14 @@ public class ProductoRequest {
     @NotNull(message = "La subcategoria es obligatoria")
     @Positive(message = "El ID de la subcategoria debe ser positivo")
     private Integer subcategoriaId;
+
+    @NotEmpty(message = "Debe ingresar al menos una talla")
+    @Size(max = 10, message = "No puede ingresar mas de 10 tallas")
+    private Map<
+            @NotBlank(message = "La talla es obligatoria")
+            @Size(max = 10, message = "La talla no puede superar los 10 caracteres")
+            String,
+            @NotNull(message = "El stock de la talla es obligatorio")
+            @PositiveOrZero(message = "El stock de la talla no puede ser negativo")
+            Integer> tallas;
 }

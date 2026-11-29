@@ -35,6 +35,9 @@ public class Detalle {
     @Column(nullable = false)
     private Integer subtotal;
 
+    @Column(nullable = false, length = 10)
+    private String talla;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "pedido_id", nullable = false)
     private Pedido pedido;

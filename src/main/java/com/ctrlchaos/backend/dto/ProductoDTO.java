@@ -1,5 +1,6 @@
 package com.ctrlchaos.backend.dto;
 
+import java.util.Map;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
@@ -22,4 +23,5 @@ public class ProductoDTO {
     private String subcategoriaNombre;
     private Integer categoriaId;
     private String categoriaNombre;
+    private Map<String, Integer> tallas;
 }

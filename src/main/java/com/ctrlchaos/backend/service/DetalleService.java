@@ -43,7 +43,8 @@ public class DetalleService {
                 detalle.getProducto().getImagenUrl(),
                 detalle.getCantidad(),
                 detalle.getPrecioUnitario(),
-                detalle.getSubtotal()
+                detalle.getSubtotal(),
+                detalle.getTalla()
         );
     }
 }

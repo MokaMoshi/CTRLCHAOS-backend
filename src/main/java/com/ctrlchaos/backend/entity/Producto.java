@@ -1,5 +1,7 @@
 package com.ctrlchaos.backend.entity;
 
+import java.util.Map;
+import java.util.LinkedHashMap;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.Id;
@@ -9,6 +11,8 @@ import jakarta.persistence.Column;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.FetchType;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
@@ -37,6 +41,10 @@ public class Producto {
 
     @Column(nullable = false)
     private Integer stock;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(nullable = false, columnDefinition = "jsonb")
+    private Map<String, Integer> tallas = new LinkedHashMap<>();
 
     @Column(name = "imagen_url", length = 200)
     private String imagenUrl;

@@ -18,4 +18,5 @@ public class DetalleDTO {
     private Integer cantidad;
     private Integer precioUnitario;
     private Integer subtotal;
+    private String talla;
 }

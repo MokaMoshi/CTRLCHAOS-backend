@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.LinkedHashMap;
 import java.time.LocalDate;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.LockModeType;
@@ -116,7 +117,8 @@ public class PedidoService {
 
         Estado estado = obtenerEstadoPorNombre("PENDIENTE");
 
-        Map<Integer, Integer> cantidades = new TreeMap<>();
+        Map<Integer, Map<String, Integer>> cantidades =
+                new TreeMap<>();
 
         for (DetalleRequest item : request.getDetalles()) {
 
@@ -124,18 +126,23 @@ public class PedidoService {
                     || item.getProductoId() == null
                     || item.getProductoId() <= 0
                     || item.getCantidad() == null
-                    || item.getCantidad() <= 0) {
+                    || item.getCantidad() <= 0
+                    || item.getTalla() == null
+                    || item.getTalla().isBlank()
+                    || item.getTalla().length() > 10) {
 
                 throw new ResponseStatusException(
                         HttpStatus.BAD_REQUEST,
-                        "Producto o cantidad invalida");
+                        "Producto, talla o cantidad invalida");
             }
 
-            cantidades.merge(
+            cantidades.computeIfAbsent(
                     item.getProductoId(),
-                    item.getCantidad(),
-                    this::sumarSeguro
-            );
+                    clave -> new TreeMap<>())
+                    .merge(
+                            item.getTalla().trim(),
+                            item.getCantidad(),
+                            this::sumarSeguro);
         }
 
         Pedido pedido = new Pedido();
@@ -148,13 +155,11 @@ public class PedidoService {
 
         Integer total = 0;
 
-        for (Map.Entry<Integer, Integer> item
+        for (Map.Entry<Integer, Map<String, Integer>> item
                 : cantidades.entrySet()) {
 
             Producto producto = obtenerProductoBloqueado(
                     item.getKey());
-
-            Integer cantidad = item.getValue();
 
             if (!Boolean.TRUE.equals(producto.getActivo())) {
 
@@ -164,44 +169,74 @@ public class PedidoService {
                                 + producto.getNombre());
             }
 
-            if (producto.getStock() < cantidad) {
+            Map<String, Integer> tallas =
+                    new LinkedHashMap<>(producto.getTallas());
 
-                throw new ResponseStatusException(
-                        HttpStatus.CONFLICT,
-                        "Stock insuficiente para: "
-                                + producto.getNombre());
+            Integer stockTotal = producto.getStock();
+
+            for (Map.Entry<String, Integer> variante
+                    : item.getValue().entrySet()) {
+
+                String talla = variante.getKey();
+
+                Integer cantidad = variante.getValue();
+
+                if (!tallas.containsKey(talla)) {
+
+                    throw new ResponseStatusException(
+                            HttpStatus.BAD_REQUEST,
+                            "Talla no disponible para: "
+                                    + producto.getNombre());
+                }
+
+                Integer stockTalla = tallas.get(talla);
+
+                if (stockTalla < cantidad
+                        || stockTotal < cantidad) {
+
+                    throw new ResponseStatusException(
+                            HttpStatus.CONFLICT,
+                            "Stock insuficiente para: "
+                                    + producto.getNombre()
+                                    + ", talla " + talla);
+                }
+
+                Integer precioUnitario = producto.getPrecio();
+
+                Integer subtotal;
+
+                try {
+
+                    subtotal = Math.multiplyExact(
+                            precioUnitario, cantidad);
+
+                } catch (ArithmeticException ex) {
+
+                    throw new ResponseStatusException(
+                            HttpStatus.BAD_REQUEST,
+                            "El subtotal supera el monto permitido");
+                }
+
+                total = sumarSeguro(total, subtotal);
+
+                Detalle detalle = new Detalle();
+
+                detalle.setProducto(producto);
+                detalle.setCantidad(cantidad);
+                detalle.setPrecioUnitario(precioUnitario);
+                detalle.setSubtotal(subtotal);
+                detalle.setTalla(talla);
+                detalle.setPedido(pedido);
+
+                detalles.add(detalle);
+
+                tallas.put(talla, stockTalla - cantidad);
+
+                stockTotal -= cantidad;
             }
 
-            Integer precioUnitario = producto.getPrecio();
-
-            Integer subtotal;
-
-            try {
-
-                subtotal = Math.multiplyExact(
-                        precioUnitario, cantidad);
-
-            } catch (ArithmeticException ex) {
-
-                throw new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST,
-                        "El subtotal supera el monto permitido");
-            }
-
-            total = sumarSeguro(total, subtotal);
-
-            Detalle detalle = new Detalle();
-
-            detalle.setProducto(producto);
-            detalle.setCantidad(cantidad);
-            detalle.setPrecioUnitario(precioUnitario);
-            detalle.setSubtotal(subtotal);
-            detalle.setPedido(pedido);
-
-            detalles.add(detalle);
-
-            producto.setStock(
-                    producto.getStock() - cantidad);
+            producto.setTallas(tallas);
+            producto.setStock(stockTotal);
         }
 
         pedido.setTotal(total);
@@ -220,8 +255,7 @@ public class PedidoService {
         Pedido pedido = entityManager.find(
                 Pedido.class,
                 id,
-                LockModeType.PESSIMISTIC_WRITE
-        );
+                LockModeType.PESSIMISTIC_WRITE);
 
         if (pedido == null) {
 
@@ -234,6 +268,7 @@ public class PedidoService {
                 request.getEstadoId());
 
         String estadoActual = pedido.getEstado().getNombre();
+
         String estadoNuevo = nuevoEstado.getNombre();
 
         if (estadoActual.equals(estadoNuevo)) {
@@ -288,29 +323,58 @@ public class PedidoService {
         List<Detalle> detalles =
                 detalleRepository.findByPedidoId(pedido.getId());
 
-        Map<Integer, Integer> cantidades = new TreeMap<>();
+        Map<Integer, Map<String, Integer>> cantidades =
+                new TreeMap<>();
 
         for (Detalle detalle : detalles) {
 
-            cantidades.merge(
+            cantidades.computeIfAbsent(
                     detalle.getProducto().getId(),
-                    detalle.getCantidad(),
-                    this::sumarSeguro
-            );
+                    clave -> new TreeMap<>())
+                    .merge(
+                            detalle.getTalla(),
+                            detalle.getCantidad(),
+                            this::sumarSeguro);
         }
 
-        for (Map.Entry<Integer, Integer> item
+        for (Map.Entry<Integer, Map<String, Integer>> item
                 : cantidades.entrySet()) {
 
             Producto producto = obtenerProductoBloqueado(
                     item.getKey());
 
-            producto.setStock(
-                    sumarSeguro(
-                            producto.getStock(),
-                            item.getValue()
-                    )
-            );
+            Map<String, Integer> tallas =
+                    new LinkedHashMap<>(producto.getTallas());
+
+            Integer stockTotal = producto.getStock();
+
+            for (Map.Entry<String, Integer> variante
+                    : item.getValue().entrySet()) {
+
+                String talla = variante.getKey();
+
+                Integer cantidad = variante.getValue();
+
+                if (!tallas.containsKey(talla)) {
+
+                    throw new ResponseStatusException(
+                            HttpStatus.CONFLICT,
+                            "No se puede restituir la talla "
+                                    + talla + " de "
+                                    + producto.getNombre());
+                }
+
+                Integer stockTalla = sumarSeguro(
+                        tallas.get(talla), cantidad);
+
+                tallas.put(talla, stockTalla);
+
+                stockTotal = sumarSeguro(
+                        stockTotal, cantidad);
+            }
+
+            producto.setTallas(tallas);
+            producto.setStock(stockTotal);
         }
     }
 
@@ -365,8 +429,7 @@ public class PedidoService {
         Producto producto = entityManager.find(
                 Producto.class,
                 id,
-                LockModeType.PESSIMISTIC_WRITE
-        );
+                LockModeType.PESSIMISTIC_WRITE);
 
         if (producto == null) {
 

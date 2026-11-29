@@ -429,95 +429,95 @@ INSERT INTO usuarios (nombre, apellido, correo, contrasena, telefono, direccion,
     (SELECT id FROM roles WHERE nombre = 'USUARIO'),
     (SELECT id FROM comunas WHERE nombre = 'Providencia'));
 
-INSERT INTO productos (nombre, descripcion, precio, stock, imagen_url, activo, subcategoria_id) VALUES
+INSERT INTO productos (nombre, descripcion, precio, stock, imagen_url, activo, subcategoria_id, tallas) VALUES
 -- Ropa
 -- Poleras
     ('Shadow Catcher Tee', 'Polera negra oversized con diseño dark inspirado en la cultura gamer y Pokémon.', 19990, 15, 'https://i.ibb.co/4wNMdj6w/Camiseta-negra-con-criatura-glitch-y-orbe-p-rpura.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Poleras')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Poleras'), '{"S":4,"M":4,"L":4,"XL":3}'::JSONB),
     ('Dark Sylveon Tee', 'Polera negra oversized con diseño inspirado en Sylveon, detalles en tonos rosados y estética dark alternativa.', 18990, 12, 'https://i.ibb.co/Mk2k9Whc/Camiseta-Sylveon-Cyber-Goth-Ne-n.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Poleras')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Poleras'), '{"S":3,"M":3,"L":3,"XL":3}'::JSONB),
     ('Lunar Umbreon Tee', 'Polera negra oversized con diseño inspirado en Umbreon, detalles dorados y elementos lunares de estética dark alternativa.', 20990, 10, 'https://i.ibb.co/prGjdZSb/Camiseta-g-tica-lunar-con-Umbreon-celestial.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Poleras')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Poleras'), '{"S":3,"M":3,"L":2,"XL":2}'::JSONB),
 
 -- Polerones
     ('Crimson Chaos Hoodie', 'Poleron negro oversized con capucha, diseño de samurai oscuro y detalles en rojo carmesi de estilo gamer y alternativo.', 34990, 8, 'https://i.ibb.co/84rfS0TW/Sudadera-CTRL-CHAOS-con-m-scara-samur-i.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Polerones')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Polerones'), '{"S":2,"M":2,"L":2,"XL":2}'::JSONB),
     ('Cyber Phantom Hoodie', 'Poleron negro oversized con capucha, diseño de espectro digital, detalles en verde neon y estetica cyberpunk.', 36990, 7, 'https://i.ibb.co/HTvBFqX6/Sudadera-Cyberpunk-CTRL-CHAOS.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Polerones')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Polerones'), '{"S":2,"M":2,"L":2,"XL":1}'::JSONB),
 
 -- Chaquetas
     ('Eclipse Runner Jacket', 'Chaqueta negra de estilo techwear con cierre frontal, correas ajustables y detalles en morado oscuro de estetica cyberpunk.', 65990, 6, 'https://i.ibb.co/PzYxLwzs/Chaqueta-Techwear-Futurista-CTRL-CHAOS.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Chaquetas')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Chaquetas'), '{"S":2,"M":2,"L":1,"XL":1}'::JSONB),
     ('Phantom Signal Jacket', 'Chaqueta bomber negra oversized con cierre frontal, detalles plateados y diseño glitch de estetica urbana alternativa.', 67990, 5, 'https://i.ibb.co/svkbZ1Cw/Chaqueta-bomber-cyberpunk-CTRL-CHAOS.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Chaquetas')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Chaquetas'), '{"S":2,"M":1,"L":1,"XL":1}'::JSONB),
 
 -- Pantalones
     ('Black Raid Cargo', 'Pantalon cargo negro unisex con bolsillos laterales, correas ajustables y detalles metalicos de estetica techwear y urbana.', 32990, 9, 'https://i.ibb.co/zWpnNF5T/Pantalones-cargo-techwear-en-negro.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Pantalones')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Pantalones'), '{"S":3,"M":2,"L":2,"XL":2}'::JSONB),
     ('Crimson Rift Jeans', 'Pantalon de mezclilla negra de corte holgado, con detalles desgastados, costuras rojo carmesi y cadenas decorativas de estilo grunge alternativo.', 34990, 8, 'https://i.ibb.co/s9grdtr0/Vaqueros-g-ticos-CTRL-CHAOS-con-cadenas.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Pantalones')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Pantalones'), '{"S":2,"M":2,"L":2,"XL":2}'::JSONB),
 
 -- Faldas
     ('Shadow Pixel Skirt', 'Falda negra plisada de cintura alta, con cadenas plateadas, correas ajustables y detalles morados inspirados en el pixel art y la estetica gotica.', 27990, 6, 'https://i.ibb.co/TM80WDdr/Falda-Cyber-G-tica-CTRL-CHAOS.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Faldas')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Faldas'), '{"S":2,"M":2,"L":1,"XL":1}'::JSONB),
 
 -- Accesorios
 -- Collares
     ('Velvet Eclipse Choker', 'Gargantilla de terciopelo negro ajustable, con luna creciente plateada y cristal morado de estetica gotica alternativa.', 12990, 20, 'https://i.ibb.co/zT0QN4zt/Gargantilla-g-tica-de-luna-y-amatista.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Collares')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Collares'), '{"Única":20}'::JSONB),
     ('Crimson Thorn Choker', 'Gargantilla de cuero negro ajustable con cadenas plateadas, espinas metalicas y cristal rojo carmesi de estetica punk y gotica.', 14990, 15, 'https://i.ibb.co/KpYxBFXQ/Choker-g-tico-con-coraz-n-carmes.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Collares')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Collares'), '{"Única":15}'::JSONB),
 
 -- Anillos
     ('Shadow Core Ring', 'Anillo de acero inoxidable con acabado plateado envejecido, piedra negra central y grabados ornamentales de estetica gotica.', 10990, 18, 'https://i.ibb.co/pvq5w72s/Anillo-g-tico-Shadow-Core-de-plata.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Anillos')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Anillos'), '{"Única":18}'::JSONB),
     ('Serpent Eclipse Ring', 'Anillo de acero inoxidable con diseño de serpiente envolvente, acabado plateado envejecido y cristales verdes de estetica gotica alternativa.', 12990, 15, 'https://i.ibb.co/V02qJW6y/Anillo-serpiente-plateado-con-ojos-esmeralda.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Anillos')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Anillos'), '{"Única":15}'::JSONB),
 
 -- Pulseras
     ('Chaos Link Bracelet', 'Pulsera de acero inoxidable con eslabones gruesos, acabado plateado envejecido y detalles de cadenas y cruces de estetica punk alternativa.', 11990, 20, 'https://i.ibb.co/tM6BwN2j/Brazalete-g-tico-de-metal-y-cadenas.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Pulseras')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Pulseras'), '{"Única":20}'::JSONB),
     ('Night Code Bracelet', 'Pulsera ajustable de cuentas negras mate, cristales morados y detalles de acero inoxidable con simbolos de estetica gamer y alternativa.', 9990, 18, 'https://i.ibb.co/kVWnVtmQ/Pulsera-gamer-g-tica-de-coraz-n-pixelado.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Pulseras')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Pulseras'), '{"Única":18}'::JSONB),
 
 -- Gorros
     ('Midnight XP Beanie', 'Gorro de lana negro con borde doblado, bordado de corazon pixelado en color morado y detalles de estetica gamer alternativa.', 11990, 15, 'https://i.ibb.co/YBp5txjH/Gorro-negro-con-coraz-n-pixelado-y-etiqueta-CTRL-CHAOS.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Gorros')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Gorros'), '{"Única":15}'::JSONB),
     ('Ghost Mode Cap', 'Gorro jockey negro ajustable con bordado de fantasma pixelado, detalles blancos y rojo carmesi de estetica gamer y urbana.', 13990, 12, 'https://i.ibb.co/93rCk8mN/Gorra-ciberpunk-CTRL-CHAOS-con-fantasma-pixelado.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Gorros')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Gorros'), '{"Única":12}'::JSONB),
 
 -- Bolsos
     ('Dark Pocket Bag', 'Bolso cruzado negro con compartimentos multiples, correa ajustable, hebillas metalicas y detalles morados de estetica techwear y gamer.', 24990, 10, 'https://i.ibb.co/KpxFrdBC/Bolso-t-ctico-gamer-negro-con-detalles-morados.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Bolsos')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Bolsos'), '{"Única":10}'::JSONB),
     ('Crimson Bat Bag', 'Bolso negro de cuero sintetico con diseño de alas de murcielago, cadenas plateadas, correa ajustable y detalles rojo carmesi de estetica gotica.', 29990, 8, 'https://i.ibb.co/67D2mg3N/Bolso-murci-lago-g-tico-con-coraz-n-carmes.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Bolsos')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Bolsos'), '{"Única":8}'::JSONB),
 
 -- Calzado
 -- Zapatillas
     ('Shadow Run Sneakers', 'Zapatillas negras unisex de estilo urbano con suela gruesa, detalles morados y diseño futurista de estetica cyberpunk.', 49990, 12, 'https://i.ibb.co/93dc1RgV/Zapatillas-cyberpunk-CTRL-CHAOS.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Zapatillas')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Zapatillas'), '{"35":2,"36":2,"37":1,"38":1,"39":1,"40":1,"41":1,"42":1,"43":1,"44":1}'::JSONB),
     ('Neon Raid Sneakers', 'Zapatillas negras unisex con diseño deportivo futurista, detalles en verde neon, paneles de malla y suela de estetica cyberpunk.', 52990, 10, 'https://i.ibb.co/dwqwdVDh/Zapatillas-futuristas-CTRL-GRID-con-ne-n-verde.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Zapatillas')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Zapatillas'), '{"35":1,"36":1,"37":1,"38":1,"39":1,"40":1,"41":1,"42":1,"43":1,"44":1}'::JSONB),
     ('Crimson Rift Sneakers', 'Zapatillas negras de caña alta con suela de plataforma, costuras rojo carmesi, cadenas plateadas y detalles de estetica punk alternativa.', 54990, 10, 'https://i.ibb.co/7t9khQ1b/Zapatillas-g-ticas-negras-con-cadenas-y-cruces.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Zapatillas')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Zapatillas'), '{"35":1,"36":1,"37":1,"38":1,"39":1,"40":1,"41":1,"42":1,"43":1,"44":1}'::JSONB),
 
 -- Botas
     ('Eclipse Platform Boots', 'Botas negras de caña alta con plataforma gruesa, hebillas plateadas, cadenas decorativas y detalles morados de estetica gotica alternativa.', 69990, 8, 'https://i.ibb.co/vC01JpQ3/Botas-g-ticas-cyberpunk-en-negro-y-morado.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Botas')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Botas'), '{"35":1,"36":1,"37":1,"38":1,"39":1,"40":1,"41":1,"42":1,"43":0,"44":0}'::JSONB),
     ('Crimson Vampire Boots', 'Botas negras de caña alta con plataforma, detalles en rojo burdeos, hebillas plateadas y adornos de estilo gotico vampirico.', 74990, 6, 'https://i.ibb.co/gbhF2LC7/Botas-g-ticas-CTRL-CHAOS-con-cadenas.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Botas')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Botas'), '{"35":1,"36":1,"37":1,"38":1,"39":1,"40":1,"41":0,"42":0,"43":0,"44":0}'::JSONB),
     ('Obsidian Combat Boots', 'Botas negras de caña alta con suela gruesa, correas ajustables, hebillas metalicas y diseño industrial de estetica techwear alternativa.', 72990, 8, 'https://i.ibb.co/tT3FfbvW/Botas-g-ticas-CTRL-CHAOS-en-negro.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Botas')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Botas'), '{"35":1,"36":1,"37":1,"38":1,"39":1,"40":1,"41":1,"42":1,"43":0,"44":0}'::JSONB),
     ('Frost Phantom Boots', 'Botas negras de caña alta con plataforma, detalles en azul hielo, hebillas plateadas y adornos inspirados en la fantasia oscura y gamer.', 79990, 5, 'https://i.ibb.co/WpdnyN8m/Botas-g-ticas-cyber-con-detalles-azules.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Botas')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Botas'), '{"35":1,"36":1,"37":1,"38":1,"39":1,"40":0,"41":0,"42":0,"43":0,"44":0}'::JSONB),
 
 -- Botines
     ('Night Pulse Ankle Boots', 'Botines negros de plataforma con tacon grueso, hebillas plateadas, cadenas decorativas y detalles de estetica gotica alternativa.', 59990, 8, 'https://i.ibb.co/Hp7z4ZJs/Botines-g-tico-tech-CTRL-CHAOS.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Botines')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Botines'), '{"35":1,"36":1,"37":1,"38":1,"39":1,"40":1,"41":1,"42":1,"43":0,"44":0}'::JSONB),
     ('Toxic Glitch Ankle Boots', 'Botines negros unisex con plataforma plana, correas ajustables, detalles en verde neon y diseño futurista de estetica cyberpunk.', 62990, 7, 'https://i.ibb.co/SXBSFqCF/Botas-Cyberpunk-Negras-con-Ne-n-Verde.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Botines')),
+    (SELECT id FROM subcategorias WHERE nombre = 'Botines'), '{"35":1,"36":1,"37":1,"38":1,"39":1,"40":1,"41":1,"42":0,"43":0,"44":0}'::JSONB),
     ('Midnight Rose Ankle Boots', 'Botines negros de plataforma con tacon grueso, detalles de encaje, rosas bordadas en tonos rosados y adornos plateados de estetica gotica romantica.', 64990, 6, 'https://i.ibb.co/fzGdwkGp/Botines-g-tico-rom-nticos-con-rosas-y-corazones.png', TRUE,
-    (SELECT id FROM subcategorias WHERE nombre = 'Botines'));
+    (SELECT id FROM subcategorias WHERE nombre = 'Botines'), '{"35":1,"36":1,"37":1,"38":1,"39":1,"40":1,"41":0,"42":0,"43":0,"44":0}'::JSONB);
 
 INSERT INTO pedidos (fecha, total, usuario_id, estado_id) VALUES
     ('2026-11-24', 38980,
@@ -540,40 +540,40 @@ INSERT INTO pedidos (fecha, total, usuario_id, estado_id) VALUES
     (SELECT id FROM usuarios WHERE correo = 'nicolas@example.com'),
     (SELECT id FROM estados WHERE nombre = 'PENDIENTE'));
 
-INSERT INTO detalles (cantidad, precio_unitario, subtotal, pedido_id, producto_id) VALUES
+INSERT INTO detalles (cantidad, precio_unitario, subtotal, talla, pedido_id, producto_id) VALUES
 -- Pedido - Camila
-    (1, 19990, 19990,
+    (1, 19990, 19990, 'M',
     (SELECT id FROM pedidos WHERE fecha = '2026-11-24'),
     (SELECT id FROM productos WHERE nombre = 'Shadow Catcher Tee')),
 
-    (1, 18990, 18990,
+    (1, 18990, 18990, 'M',
     (SELECT id FROM pedidos WHERE fecha = '2026-11-24'),
     (SELECT id FROM productos WHERE nombre = 'Dark Sylveon Tee')),
 
 -- Pedido - Nicolas
-    (1, 65990, 65990,
+    (1, 65990, 65990, 'M',
     (SELECT id FROM pedidos WHERE fecha = '2026-11-25'),
     (SELECT id FROM productos WHERE nombre = 'Eclipse Runner Jacket')),
 
-    (1, 32990, 32990,
+    (1, 32990, 32990, 'M',
     (SELECT id FROM pedidos WHERE fecha = '2026-11-25'),
     (SELECT id FROM productos WHERE nombre = 'Black Raid Cargo')),
 
 -- Pedido - Valentina
-    (1, 20990, 20990,
+    (1, 20990, 20990, 'M',
     (SELECT id FROM pedidos WHERE fecha = '2026-11-26'),
     (SELECT id FROM productos WHERE nombre = 'Lunar Umbreon Tee')),
 
-    (1, 27990, 27990,
+    (1, 27990, 27990, 'M',
     (SELECT id FROM pedidos WHERE fecha = '2026-11-26'),
     (SELECT id FROM productos WHERE nombre = 'Shadow Pixel Skirt')),
 
 -- Pedido - Camila
-    (1, 34990, 34990,
+    (1, 34990, 34990, 'M',
     (SELECT id FROM pedidos WHERE fecha = '2026-11-27'),
     (SELECT id FROM productos WHERE nombre = 'Crimson Chaos Hoodie')),
 
 -- Pedido - Nicolas
-    (2, 19990, 39980,
+    (2, 19990, 39980, 'M',
     (SELECT id FROM pedidos WHERE fecha = '2026-11-28'),
     (SELECT id FROM productos WHERE nombre = 'Shadow Catcher Tee'));
