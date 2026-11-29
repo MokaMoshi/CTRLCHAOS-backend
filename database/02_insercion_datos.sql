@@ -481,7 +481,7 @@ INSERT INTO productos (nombre, descripcion, precio, stock, imagen_url, activo, s
     (SELECT id FROM subcategorias WHERE nombre = 'Pulseras')),
 
 -- Gorros
-    ('Midnight XP Beanie', 'Gorro de lana negro con borde doblado, bordado de corazon pixelado en color morado y detalles de estetica gamer alternativa.', 11990, 15, 'https://i.ibb.co/chmN9t4D/Gorro-negro-con-coraz-n-pixel-p-rpura.png', TRUE,
+    ('Midnight XP Beanie', 'Gorro de lana negro con borde doblado, bordado de corazon pixelado en color morado y detalles de estetica gamer alternativa.', 11990, 15, 'https://i.ibb.co/YBp5txjH/Gorro-negro-con-coraz-n-pixelado-y-etiqueta-CTRL-CHAOS.png', TRUE,
     (SELECT id FROM subcategorias WHERE nombre = 'Gorros')),
     ('Ghost Mode Cap', 'Gorro jockey negro ajustable con bordado de fantasma pixelado, detalles blancos y rojo carmesi de estetica gamer y urbana.', 13990, 12, 'https://i.ibb.co/93rCk8mN/Gorra-ciberpunk-CTRL-CHAOS-con-fantasma-pixelado.png', TRUE,
     (SELECT id FROM subcategorias WHERE nombre = 'Gorros')),
